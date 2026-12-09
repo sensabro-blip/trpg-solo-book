@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/PC_USER/Downloads/trpg_solo_book.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>TRPG Solo Book</title>
+<style>
+:root{color-scheme:dark;--bg:#11131a;--panel:#1b1f2b;--panel2:#232939;--line:#343b4d;--text:#f1f3f8;--muted:#aab2c3;--accent:#b99aff;--accent2:#8bd6c6;--danger:#ff8e9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24283a 0,#11131a 55%);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#141722ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--accent)}
+nav{display:flex;gap:8px}button,.btn{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}button:hover,.btn:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#171323;border-color:var(--accent);font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1050px;margin:28px auto;padding:0 16px 60px}.view{display:none}.view.active{display:block}
+h1,h2,h3{line-height:1.25}h1{font-size:clamp(28px,5vw,42px);margin:6px 0}h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}
+.sub{color:var(--muted)}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.14em}
+.panel{background:linear-gradient(145deg,#202534,#191d28);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;background:#111520;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);font:inherit}textarea{min-height:100px;resize:vertical}
+.story{white-space:pre-wrap;font-size:17px;line-height:1.9}.choices{display:grid;gap:10px;margin-top:18px}.choice{text-align:left;background:#29243a;border-color:#554675}.choice small{display:block;color:#d0c3ef}
+.stat{background:#111520;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:90px}.stat b{display:block;font-size:20px;color:var(--accent2)}
+.notice{border-left:3px solid var(--accent2);padding:8px 12px;color:var(--muted);background:#111520;border-radius:0 10px 10px 0}
+.log{max-height:180px;overflow:auto;color:var(--muted);font-size:13px}.log div{padding:5px 0;border-bottom:1px solid #ffffff10}
+.node{border:1px solid var(--line);padding:14px;border-radius:13px;margin:10px 0;background:#171b26}.node.activeNode{border-color:var(--accent)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--muted)}
+.hidden{display:none!important}.danger{color:var(--danger)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:680px){header{padding:10px 12px}.brand{font-size:14px}nav button{padding:8px 10px;font-size:13px}main{margin:16px auto}.grid{grid-template-columns:1fr}.panel{padding:16px}.story{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ TRPG <span>SOLO BOOK</span></div><nav><button id="playTab" class="primary" onclick="showView('play')">プレイ</button><button id="editTab" onclick="showView('edit')" class="">シナリオ編集</button></nav></header>
+<main>
+<section id="play" class="view active">
+ <div class="eyebrow">SOLO ADVENTURE SYSTEM</div><h1 id="gameTitle">3分TRPG</h1><div class="sub" id="gameSubtitle">【とあるVtuberの配信】</div>
+ <div class="row" style="margin:18px 0"><div class="stat"><span class="sub">HP</span><b id="hpView">10 / 10</b></div><div class="stat"><span class="sub">所持品</span><b id="itemCount">0</b></div><div class="stat"><span class="sub">現在地</span><b id="nodeView" style="font-size:15px">intro</b></div></div>
+ <article class="panel">
+  <div class="eyebrow" id="chapterView">SCENE · intro</div><h2 id="sceneTitle">導入</h2>
+  <div id="sceneText" class="story">瞼の裏に透けるブルーライトであなたは目を覚ます。
+眠ってしまっていたのだろうか。
+貴方は眠ってしまう前の記憶がない。
+目の前にはPCモニター。部屋は薄暗い。</div><div id="sceneExtra"></div><div id="choices" class="choices"><button class="choice"><strong>1. ▶調べる(目の前のPC)</strong></button></div>
+  <div id="endingActions" class="row hidden" style="margin-top:18px"><button class="primary" onclick="restartGame()">最初から遊ぶ</button><button onclick="showView('edit')">シナリオを編集</button></div>
+ </article>
+ <div class="grid"><section class="panel"><h3>🎲 ダイス</h3><div class="row"><select id="diceType"><option value="6">1D6</option><option value="10">1D10</option><option value="20">1D20</option><option value="100">1D100</option></select><button class="primary" onclick="rollManual()">振る</button></div><p id="diceResult" class="sub">ダイスを振ると結果が表示されます。</p></section>
+ <section class="panel"><h3>🎒 所持品</h3><div id="inventory" class="sub">まだ何も持っていません。</div></section></div>
+ <section class="panel"><h3>📜 行動ログ</h3><div id="log" class="log"><div>冒険を開始しました。</div></div></section>
+</section>
+<section id="edit" class="view">
+ <div class="eyebrow">SCENARIO BUILDER</div><h1>シナリオ編集</h1><p class="sub">ブラウザ上で場面・文章・選択肢・判定を編集できます。変更はこの端末に自動保存されます。</p>
+ <div class="panel">
+  <div class="grid"><div><label>シナリオタイトル</label><input id="titleInput"></div><div><label>サブタイトル</label><input id="subtitleInput"></div></div>
+  <div class="row between" style="margin-top:16px"><h2 style="margin:0">場面一覧</h2><button class="primary" onclick="addNode()">＋ 場面を追加</button></div>
+  <div id="nodeList"><div class="node"><div class="row between"><strong>導入</strong><span class="pill">intro</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="0" data-k="id" value="intro"></div><div><label>場面タイトル</label><input data-i="0" data-k="title" value="導入"></div></div>
+ <label>本文</label><textarea data-i="0" data-k="text">瞼の裏に透けるブルーライトであなたは目を覚ます。
+眠ってしまっていたのだろうか。
+貴方は眠ってしまう前の記憶がない。
+目の前にはPCモニター。部屋は薄暗い。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="0" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="0" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(0)">＋ 選択肢</button></div><div id="choices-0"><div class="node"><label>選択肢の文章</label><input value="▶調べる(目の前のPC)" data-ci="0" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="desktopPC" data-ci="0" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="0" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="0" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="0" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="0" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="0" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(0,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(0)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>目の前のPC</strong><span class="pill">desktopPC</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="1" data-k="id" value="desktopPC"></div><div><label>場面タイトル</label><input data-i="1" data-k="title" value="目の前のPC"></div></div>
+ <label>本文</label><textarea data-i="1" data-k="text">某動画サイトの配信画面が映し出されている。
+あなたが画面をのぞき込むと、右下のアバターが左右に動き、あなたの瞬きに合わせて瞬く。
+アバターが動き出したことで「あ」「起きた」「お疲れのようだね」などと言った有象無象のコメントが流れ出す。
+
+なにか思い出せそうだ。
+このまま思い出してもいいし、思い出さなくてもいい。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="1" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="1" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(1)">＋ 選択肢</button></div><div id="choices-1"><div class="node"><label>選択肢の文章</label><input value="思い出す" data-ci="1" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="omoidasu" data-ci="1" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="1" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="1" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="1" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="1" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="1" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(1,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="思い出さない" data-ci="1" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="omoidasanai" data-ci="1" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+5" data-ci="1" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="1" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="1" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="1" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="1" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(1,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(1)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>残念な奴</strong><span class="pill">zannnenn</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="2" data-k="id" value="zannnenn"></div><div><label>場面タイトル</label><input data-i="2" data-k="title" value="残念な奴"></div></div>
+ <label>本文</label><textarea data-i="2" data-k="text">あなたは油断した。
+なんとなくコメント欄を眺めて口を止めてしまった。
+コメント欄が減速する。目に見えてあなたに興味を失っていく様を理解してしまう。
+どうしてかそれがあなたの意識をはっきりとさせていく。
+
+ふと、暗色の画面に反射する己の姿を目にする。
+ぼやけていて、よく見るには凝視する必要があるだろう。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="2" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="2" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(2)">＋ 選択肢</button></div><div id="choices-2"><div class="node"><label>選択肢の文章</label><input value="凝視する" data-ci="2" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="suru" data-ci="2" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　-100" data-ci="2" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="2" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="2" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="2" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="2" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(2,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="凝視しない" data-ci="2" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinai" data-ci="2" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="2" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="2" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="2" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="2" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="2" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(2,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(2)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>凝視する</strong><span class="pill">suru</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="3" data-k="id" value="suru"></div><div><label>場面タイトル</label><input data-i="3" data-k="title" value="凝視する"></div></div>
+ <label>本文</label><textarea data-i="3" data-k="text">あぁ、自分はこんな顔だっただろうか。
+自分の姿を思い出す。
+
+あなたは画面の向こうの人影が首輪をしていることに気づいた。
+首輪は外れない。
+漫画やアニメ、映画などで見る首輪型爆弾のようだと直感的に感じた。
+無理に外すのは危険だろう。
+
+またあなたは奇妙なことにこの部屋に扉や窓がないことに気が付いてしまう。
+自分は一体この部屋へはどうやって入ったのか。
+考えてはいけないような不可解な現象があなたの不安を一気に掻き立てられ、配信どころではないかもしれない。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="3" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="3" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(3)">＋ 選択肢</button></div><div id="choices-3"><div class="node"><label>選択肢の文章</label><input value="配信を続ける" data-ci="3" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="gamennmozi" data-ci="3" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　-50" data-ci="3" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="3" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="3" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="3" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="3" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(3,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="配信をやめる" data-ci="3" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnpann" data-ci="3" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　-100" data-ci="3" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="3" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="3" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="3" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="3" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(3,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(3)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>歌を歌う</strong><span class="pill">uta</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="4" data-k="id" value="uta"></div><div><label>場面タイトル</label><input data-i="4" data-k="title" value="歌を歌う"></div></div>
+ <label>本文</label><textarea data-i="4" data-k="text">あなたはひそかに練習していた歌を歌うことにする。
+そういえばギターなんかも弾いてみちゃったりして。
+
+あなたが歌い出せば、コメント欄はさらに沸き立つ。
+あなたのファンマークや、ペンライトのスタンプが流れていき、
+コメント欄はあなた色に彩られていく。
+
+snsではあなたが歌う様子が話題となり、ファンの声がファンを呼ぶ。
+瞬く間にあなたは歌声でこの場を魅了してしまう。
+
+練習していてよかったな。
+1、２曲歌ってからギターを置く。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="4" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="4" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(4)">＋ 選択肢</button></div><div id="choices-4"><div class="node"><label>選択肢の文章</label><input value="配信を続ける" data-ci="4" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="haisinn" data-ci="4" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="4" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="4" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="4" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="4" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="4" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(4,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(4)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>思い出す</strong><span class="pill">omoidasu</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="5" data-k="id" value="omoidasu"></div><div><label>場面タイトル</label><input data-i="5" data-k="title" value="思い出す"></div></div>
+ <label>本文</label><textarea data-i="5" data-k="text">VTuberとして配信していたことを思い出す。
+突然強い眠気に襲われてあなたは配信中であるにも関わらず眠ってしまったようだ。
+リスナーはあなたが起きるのを待っていたようだ。
+あなたは慌てて画面に向き直り謝罪をする。
+画面の向こうは大盛り上がりのようだ。
+配信者としてはおいしい場面となったようだ。
+「切り抜き確定」や「お疲れ様代」などとコメントが添えられたスパチャが飛び交うだろう。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="5" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="5" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(5)">＋ 選択肢</button></div><div id="choices-5"><div class="node"><label>選択肢の文章</label><input value="画面の文字を見る" data-ci="5" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="gamennmozi" data-ci="5" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="5" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="5" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="5" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="5" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="5" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(5,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(5)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>思い出さない</strong><span class="pill">omoidasanai</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="6" data-k="id" value="omoidasanai"></div><div><label>場面タイトル</label><input data-i="6" data-k="title" value="思い出さない"></div></div>
+ <label>本文</label><textarea data-i="6" data-k="text">なにか嫌な予感がしてあなたは思い出そうとするのをやめた。
+リスナーはあなたが起きるのを待っていたようだ。
+自分は配信者なのだろうか？
+コメントはあなたが起きたことで盛り上がっている。
+なんにせよ相当な数のリスナーを待たせてしまっていたようだ。
+よく分からないが配信を続けるしかない。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="6" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="6" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(6)">＋ 選択肢</button></div><div id="choices-6"><div class="node"><label>選択肢の文章</label><input value="画面の文字を見る" data-ci="6" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="gamennmozi" data-ci="6" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="6" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="6" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="6" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="6" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="6" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(6,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(6)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>沸き立つコメント欄</strong><span class="pill">komerann</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="7" data-k="id" value="komerann"></div><div><label>場面タイトル</label><input data-i="7" data-k="title" value="沸き立つコメント欄"></div></div>
+ <label>本文</label><textarea data-i="7" data-k="text">あなたのトークにコメント欄の流れは加速する。
+気持ちいい。
+人に注目され、自分がまるで世界の主役、いや神になったような錯覚に陥る。
+もっともっと自分の話を聞いてくれる人間を増やさなくては。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="7" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="7" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(7)">＋ 選択肢</button></div><div id="choices-7"><div class="node"><label>選択肢の文章</label><input value="歌を歌う" data-ci="7" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="uta" data-ci="7" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+300" data-ci="7" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="7" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="7" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="7" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="7" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(7,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="温めてた新衣装をサプライズでお披露目する" data-ci="7" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnisyou" data-ci="7" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+500" data-ci="7" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="7" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="7" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="7" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="7" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(7,1)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="口を止め、コメント欄を眺めておく" data-ci="7" data-cj="2" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="zannnenn" data-ci="7" data-cj="2" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　-100" data-ci="7" data-cj="2" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="7" data-cj="2" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="7" data-cj="2" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="7" data-cj="2" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="7" data-cj="2" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(7,2)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(7)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>画面の文字</strong><span class="pill">gamennmozi</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="8" data-k="id" value="gamennmozi"></div><div><label>場面タイトル</label><input data-i="8" data-k="title" value="画面の文字"></div></div>
+ <label>本文</label><textarea data-i="8" data-k="text">画面の文字を読む。
+タイトルが題されており、「チャンネル登録者100万人耐久」と書かれている。
+現在の登録者数より、あと800人程で達成できるようだ。
+まだまだ頑張らなければ、この配信を無事終えることはできないだろう。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="8" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="8" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(8)">＋ 選択肢</button></div><div id="choices-8"><div class="node"><label>選択肢の文章</label><input value="とっておきのエピソードトークをする" data-ci="8" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="komerann" data-ci="8" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+200" data-ci="8" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="8" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="8" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="8" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="8" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(8,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="しばらくの間、コメントを目で追っておく" data-ci="8" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="zannnenn" data-ci="8" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　-100" data-ci="8" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="8" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="8" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="8" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="8" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(8,1)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="チャンネル登録者数達成後にやりたい野望を話す" data-ci="8" data-cj="2" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="komerann" data-ci="8" data-cj="2" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+500" data-ci="8" data-cj="2" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="8" data-cj="2" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="8" data-cj="2" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="8" data-cj="2" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="8" data-cj="2" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(8,2)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(8)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>【bad_end】神の器には成れない</strong><span class="pill">bad_end</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="9" data-k="id" value="bad_end"></div><div><label>場面タイトル</label><input data-i="9" data-k="title" value="【bad_end】神の器には成れない"></div></div>
+ <label>本文</label><textarea data-i="9" data-k="text">途端にあなたの首輪が爆ぜる。
+もちろんあなたの”貌”と共に。
+
+意識など一瞬で奪い去られたはずだが、最期にあなたの耳に聞こえる声。
+「信者集めも碌にできぬ、お前のような者が神の"貌"であるはずがない」
+「我々は神としてふさわしい貌を探すまで」
+
+「何者にも成れない不出来な神の器よ。驕ることなかれ」
+
+その言葉を最期にあなたの視界は、まるでコードを無理やり抜かれたモニターのように暗転する。
+神の器に成りえるには、止まることは許されないのだ。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="9" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="9" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(9)">＋ 選択肢</button></div><div id="choices-9"><div class="node"><label>選択肢の文章</label><input value="真相へ" data-ci="9" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnsou" data-ci="9" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="9" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="9" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="9" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="9" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="9" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(9,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(9)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>真相</strong><span class="pill">sinnsou</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="10" data-k="id" value="sinnsou"></div><div><label>場面タイトル</label><input data-i="10" data-k="title" value="真相"></div></div>
+ <label>本文</label><textarea data-i="10" data-k="text">邪神の化身の1つであり、VTuber
+あなたを信仰する狂信者があなたを監禁した。
+あなたは信仰を集めるほど力を取り戻し、本来の神の姿へ戻ることができる。(いわゆる貌バレである)
+また狂信者があなたの首に爆発装置を取り付けている。信仰を集められない神など貌のひとつに値しないという強い思想のようだ。
+生還条件は1つ。信仰を集め記憶を取り戻し、神に成ることだ。
+
+配信者として、神として、何者かに成りえる器か否か。
+あなたは【常に】何者かに見定められているのだ。
+
+～～～～～～
+
+【副題】現実の自分の存在
+
+現実の自分と、配信者としての自分。
+配信者を本業にしているうちに、本当の名前が呼ばれなくなっていき、
+活動名のほうが呼ばれることが多くなる現象。
+
+配信者としては成功しているはずなのに、みんな笑ってくれているのに、
+己を振り返ればちょっと寂しいような気もする。
+
+たしかに活動は楽しく充実しており、自身の好きなことをただひたすらに突き通していたはずなのに。
+呼ばれる名は自分のもう一つの名前。
+自分であって自分じゃないような。
+現実の自分の存在が少しずつ仮想の自分に飲み込まれていくようなそんな感覚。
+
+たとえば社会人でも、
+社会で生きていると名字だけで呼ばれて、下の名前が無くなってしまうような。
+
+誰しもが経験することかなと思い、拙作の構想としました。
+
+メタバースで生きる私たちの、本当の名を憶えていてくれるのは一体何人いるんでしょうか。
+その名がなければ、現実の私たちとは一体何者なんでしょうか。
+説明しようもない虚しさがそこにはあるのかな。
+
+…なんて。
+
+
+最後までプレイしてくださり、ありがとうございました。
+
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="10" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="10" data-k="ending" style="width:auto" checked=""> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(10)">＋ 選択肢</button></div><div id="choices-10"></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(10)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>審判</strong><span class="pill">sinnpann</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="11" data-k="id" value="sinnpann"></div><div><label>場面タイトル</label><input data-i="11" data-k="title" value="審判"></div></div>
+ <label>本文</label><textarea data-i="11" data-k="text">≪増加したチャンネル登録者数が　合計800人以上　ですか？≫</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="11" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="11" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(11)">＋ 選択肢</button></div><div id="choices-11"><div class="node"><label>選択肢の文章</label><input value="はい" data-ci="11" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="Good_end" data-ci="11" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="11" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="11" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="11" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="11" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="11" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(11,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="いいえ" data-ci="11" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="bad_end" data-ci="11" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="11" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="11" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="11" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="11" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="11" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(11,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(11)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>【Good_end】神の器に成る</strong><span class="pill">tuduki</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="12" data-k="id" value="tuduki"></div><div><label>場面タイトル</label><input data-i="12" data-k="title" value="【Good_end】神の器に成る"></div></div>
+ <label>本文</label><textarea data-i="12" data-k="text">あなたの名前が侵食される。
+世界の認識が、存在が、貌が。
+ぼやけていた記憶は、いつから別の人のものだったのだろうか。
+
+もうあなたのことを本当の名で呼ぶ人はいなくなった。
+いや、本当の名はこちらだったのかもしれない。
+
+「最後に本当の名前を呼んでもらったのはいつだったっけ」
+寂しさによく似た言葉を最期に、あなたは神へと成った。
+
+徐々に飲み込まれるあなたという存在。
+いまやあなたの名を呼ぶ家族や友人はここにはいない。
+必死に手を伸ばすも、あなたが掴めるのは、
+見たことも会ったこともない有象無象が放つブルーライトだけ。
+
+
+あなたは、ゆっくりと意識を手放す。
+
+おめでとう。
+ここではあなたが全てで、あなたが神で。
+
+ここは、あなたのための世界。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="12" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="12" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(12)">＋ 選択肢</button></div><div id="choices-12"><div class="node"><label>選択肢の文章</label><input value="真相へ" data-ci="12" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnsou" data-ci="12" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="12" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="12" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="12" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="12" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="12" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(12,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(12)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>【Good_end】神の器に成る</strong><span class="pill">Good_end</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="13" data-k="id" value="Good_end"></div><div><label>場面タイトル</label><input data-i="13" data-k="title" value="【Good_end】神の器に成る"></div></div>
+ <label>本文</label><textarea data-i="13" data-k="text">なんと心地良い日なのだろう。
+あなたが一言話すだけで盛り上がるコメント欄。
+
+「1000万人おめでとう！」
+そのコメントで視線をカウンターへ移せば10,000,000の文字列。
+そこにいるのは神になってしまった、とある配信者。
+
+目指していたものはこんな姿だっただろうか。
+必死に続けていて気付かなかった。
+
+あなたは、「自分の名前」を憶えているだろうか。
+目の前の有象無象たちは、あなたを表す別の名前を呼び、一喜一憂し、あなたを崇めている。
+本当の名前を呼ばれないあなたは、所謂「器」であり、
+ひとつの「貌」でしかなかったのかもしれない。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="13" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="13" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(13)">＋ 選択肢</button></div><div id="choices-13"><div class="node"><label>選択肢の文章</label><input value="続き" data-ci="13" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="tuduki" data-ci="13" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="13" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="13" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="13" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="13" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="13" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(13,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(13)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>野望を話す</strong><span class="pill">yabou</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="14" data-k="id" value="yabou"></div><div><label>場面タイトル</label><input data-i="14" data-k="title" value="野望を話す"></div></div>
+ <label>本文</label><textarea data-i="14" data-k="text">「1000万人いったら何やりたい？」
+そんなコメントが目についた。
+
+あなたはあなたのやりたいことを一つずつ語る。
+ずっとやりたかったこと。叶えたかったこと。
+昔はできなくとも今ならできること。
+
+話しながらも、自分はそれらを叶えられるほどの高みへ来たんだと改めて実感する。
+
+…そういえば、今だからこそできなくなってしまったこともたくさんあったんだよな。
+そんな言葉は飲み込んで、未来への希望や理想を語る。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="14" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="14" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(14)">＋ 選択肢</button></div><div id="choices-14"><div class="node"><label>選択肢の文章</label><input value="チャンネル登録者数を確認する" data-ci="14" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnpann" data-ci="14" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　＋200" data-ci="14" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="14" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="14" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="14" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="14" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(14,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(14)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>配信を続ける</strong><span class="pill">haisinn</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="15" data-k="id" value="haisinn"></div><div><label>場面タイトル</label><input data-i="15" data-k="title" value="配信を続ける"></div></div>
+ <label>本文</label><textarea data-i="15" data-k="text">かなりボルテージが上がってきた！
+目標までもうすぐだ。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="15" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="15" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(15)">＋ 選択肢</button></div><div id="choices-15"><div class="node"><label>選択肢の文章</label><input value="温めていた新衣装をサプライズでお披露目する" data-ci="15" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnisyou2" data-ci="15" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+500" data-ci="15" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="15" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="15" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="15" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="15" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(15,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="配信をやめる" data-ci="15" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="bad_end" data-ci="15" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="15" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="15" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="15" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="15" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="15" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(15,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(15)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>新衣装をサプライズでお披露目する</strong><span class="pill">sinnisyou2</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="16" data-k="id" value="sinnisyou2"></div><div><label>場面タイトル</label><input data-i="16" data-k="title" value="新衣装をサプライズでお披露目する"></div></div>
+ <label>本文</label><textarea data-i="16" data-k="text">そういえば、温めていた新衣装がある。
+ここ最近忙しくてお披露目のタイミングを見失っていたんだった。
+
+急にお披露目したらリスナーたちは驚いてくれるだろう。
+あなたはリスナーに少し待つよう伝えて、画面を切り替える。
+新しく仕立てられた衣装に着替え、画面を戻す。
+
+「！？」「えっ？」「新衣装？！」などといった驚きのコメントが激流となってかけ抜けていく。
+この反応が見たかった。うまくいってよかった。
+
+「告知って知ってる？」
+そんなコメントが目につきクスリと笑ってしまう。
+
+これだから配信者はやめられない。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="16" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="16" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(16)">＋ 選択肢</button></div><div id="choices-16"><div class="node"><label>選択肢の文章</label><input value="チャンネル登録者数を確認する" data-ci="16" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnpann" data-ci="16" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="16" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="16" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="16" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="16" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="16" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(16,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(16)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>新衣装お披露目</strong><span class="pill">sinnisyou</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="17" data-k="id" value="sinnisyou"></div><div><label>場面タイトル</label><input data-i="17" data-k="title" value="新衣装お披露目"></div></div>
+ <label>本文</label><textarea data-i="17" data-k="text">そういえば、温めていた新衣装がある。
+ここ最近忙しくてお披露目のタイミングを見失っていたんだった。
+
+急にお披露目したらリスナーたちは驚いてくれるだろう。
+あなたはリスナーに少し待つよう伝えて、画面を切り替える。
+新しく仕立てられた衣装に着替え、画面を戻す。
+
+「！？」「えっ？」「新衣装？！」などといった驚きのコメントが激流となってかけ抜けていく。
+この反応が見たかった。うまくいってよかった。
+
+「告知って知ってる？」
+そんなコメントが目につきクスリと笑ってしまう。
+
+これだから配信者はやめられない。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="17" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="17" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(17)">＋ 選択肢</button></div><div id="choices-17"><div class="node"><label>選択肢の文章</label><input value="配信を続ける" data-ci="17" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="haisinn3" data-ci="17" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+100" data-ci="17" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="17" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="17" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="17" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="17" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(17,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(17)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>配信を続ける</strong><span class="pill">haisinn3</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="18" data-k="id" value="haisinn3"></div><div><label>場面タイトル</label><input data-i="18" data-k="title" value="配信を続ける"></div></div>
+ <label>本文</label><textarea data-i="18" data-k="text">かなりボルテージが上がってきた！
+目標までもうすぐだ。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="18" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="18" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(18)">＋ 選択肢</button></div><div id="choices-18"><div class="node"><label>選択肢の文章</label><input value="歌を歌う" data-ci="18" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="uta2" data-ci="18" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="チャンネル登録者数　+300" data-ci="18" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="18" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="18" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="18" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="18" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(18,0)">選択肢を削除</button></div><div class="node"><label>選択肢の文章</label><input value="配信をやめる" data-ci="18" data-cj="1" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnpann" data-ci="18" data-cj="1" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="18" data-cj="1" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="18" data-cj="1" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="18" data-cj="1" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="18" data-cj="1" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="18" data-cj="1" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(18,1)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(18)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>歌を歌う</strong><span class="pill">uta2</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="19" data-k="id" value="uta2"></div><div><label>場面タイトル</label><input data-i="19" data-k="title" value="歌を歌う"></div></div>
+ <label>本文</label><textarea data-i="19" data-k="text">snsではあなたが歌う様子が話題となり、ファンの声がファンを呼ぶ。
+瞬く間にあなたは歌声でこの場を魅了してしまう。
+
+練習していてよかったな。
+1、２曲歌ってからギターを置く。
+</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="19" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="19" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(19)">＋ 選択肢</button></div><div id="choices-19"><div class="node"><label>選択肢の文章</label><input value="チャンネル登録者数を確認する" data-ci="19" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="sinnpann" data-ci="19" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="19" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="19" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="19" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="19" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="19" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(19,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(19)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>凝視しない</strong><span class="pill">sinai</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="20" data-k="id" value="sinai"></div><div><label>場面タイトル</label><input data-i="20" data-k="title" value="凝視しない"></div></div>
+ <label>本文</label><textarea data-i="20" data-k="text">あなたはなんとなくそれ見るのをやめた。
+…見ない方が賢明だったのかもしれない。
+
+しかし画面の文字だけはどうしても目についてしまった。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="20" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="20" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(20)">＋ 選択肢</button></div><div id="choices-20"><div class="node"><label>選択肢の文章</label><input value="画面の文字を見る" data-ci="20" data-cj="0" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="gamennmozi" data-ci="20" data-cj="0" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="" data-ci="20" data-cj="0" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="20" data-cj="0" data-ck="die"><option value="">なし</option><option value="4">1D4</option><option value="6">1D6</option><option value="8">1D8</option><option value="10">1D10</option><option value="12">1D12</option><option value="20">1D20</option><option value="100">1D100</option></select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="20" data-cj="0" data-ck="target" value=""></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="20" data-cj="0" data-ck="success" value=""></div><div><label>失敗時の移動先ID</label><input data-ci="20" data-cj="0" data-ck="fail" value=""></div></div>
+ <button class="danger" onclick="deleteChoice(20,0)">選択肢を削除</button></div></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(20)">この場面を削除</button></div></div><div class="node"><div class="row between"><strong>新しい場面</strong><span class="pill">scene22</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="21" data-k="id" value="scene22"></div><div><label>場面タイトル</label><input data-i="21" data-k="title" value="新しい場面"></div></div>
+ <label>本文</label><textarea data-i="21" data-k="text">場面の文章を入力してください。</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="21" data-k="damage" value="0">
+ <label><input type="checkbox" data-i="21" data-k="ending" style="width:auto"> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(21)">＋ 選択肢</button></div><div id="choices-21"></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(21)">この場面を削除</button></div></div></div>
+  <div class="row" style="margin-top:16px"><button class="primary" onclick="saveEditor()">変更を保存</button><button onclick="exportScenario()">JSONを書き出す</button><button onclick="document.getElementById('importFile').click()">JSONを読み込む</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importScenario(event)"></div>
+  <p class="notice">ヒント：各選択肢の「移動先ID」に、移動したい場面のIDを入力します。移動先を空欄にするとエンディングになります。</p>
+ </div>
+ <div class="panel"><h3>セーブデータ</h3><p class="sub">シナリオ編集データとプレイ進行は、このブラウザ内に保存されます。別の端末とは自動同期されません。</p><button class="danger" onclick="resetAll()">初期データに戻す</button></div>
+</section>
+<footer>TRPG Solo Book · 無料・ブラウザ内で動作する試作版</footer>
+</main>
+<script>
+const starter={
+ title:"霧深き館",subtitle:"選択肢とダイスで進む、ソロTRPG",start:"intro",maxHp:10,
+ nodes:[
+ {id:"intro",title:"目覚め",text:"あなたは深い霧に包まれた洋館の前に立っている。手元には古びた鍵がひとつ。館の扉はわずかに開いており、中から時計の音が聞こえる。\\n\\nどう行動する？",choices:[
+ {text:"鍵を使って扉を開ける",to:"hall",item:"古びた鍵",note:"鍵を手に入れた"},
+ {text:"窓から中の様子をうかがう",to:"window",check:{die:6, target:3, success:"window_success",fail:"window_fail"},note:"目星判定：1D6で3以上"}
+ ]},
+ {id:"hall",title:"玄関ホール",text:"扉を開けると、広い玄関ホールが現れた。階段の上から、誰かが歩く音がする。",choices:[
+ {text:"階段を上る",to:"upstairs"},
+ {text:"奥の扉を調べる",to:"study"}
+ ]},
+ {id:"window",title:"窓辺",text:"窓の向こうに人影が見える。こちらを見ているようだ。",choices:[
+ {text:"窓を開けて中へ入る",to:"hall"},
+ {text:"その場を離れる",to:"intro"}
+ ]},
+ {id:"window_success",title:"気配を察知",text:"あなたは窓の向こうの人影が人間ではないことに気づいた。危険を避け、裏口の鍵を見つけた。",choices:[{text:"裏口から入る",to:"study",item:"裏口の鍵"}]},
+ {id:"window_fail",title:"不意の物音",text:"窓に触れた瞬間、ガラスが大きく鳴った。驚いて転び、HPを2失った。",damage:2,choices:[{text:"気を取り直して玄関へ向かう",to:"hall"}]},
+ {id:"upstairs",title:"二階の廊下",text:"廊下の奥に、月明かりの差す部屋がある。扉には『書斎』と刻まれている。",choices:[{text:"書斎に入る",to:"study"},{text:"物音の正体を探す",to:"attic",check:{die:20,target:12,success:"attic",fail:"bad_end"}}]},
+ {id:"study",title:"書斎",text:"机の上に日記が置かれている。最後のページには『時計が十二を打つ前に、鏡を隠せ』と書かれていた。壁には大きな鏡がある。",choices:[{text:"鏡を布で覆う",to:"good_end",item:"古い日記"},{text:"鏡をのぞき込む",to:"bad_end"}]},
+ {id:"attic",title:"屋根裏",text:"屋根裏には古い振り子時計がある。時計の針は、まもなく十二時を指そうとしている。あなたは時計を止めた。",choices:[{text:"館から脱出する",to:"good_end"}]},
+ {id:"good_end",title:"エンディング：霧の晴れる朝",text:"時計の音が止まり、館を包んでいた霧がゆっくりと晴れていく。あなたは無事に館を脱出した。事件の真相は、日記の続きを読めば分かるかもしれない。",ending:true,choices:[]},
+ {id:"bad_end",title:"エンディング：鏡の向こう",text:"鏡の奥から、あなたと同じ顔をした何かが微笑んだ。次の瞬間、世界は暗転した……。",ending:true,choices:[]}
+ ]};
+let scenario=load("trpg_scenario",starter),state=load("trpg_state",null);
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??structuredClone(f)}catch{return structuredClone(f)}}
+function persist(){localStorage.setItem("trpg_scenario",JSON.stringify(scenario));localStorage.setItem("trpg_state",JSON.stringify(state))}
+function fresh(){return {node:scenario.start,hp:scenario.maxHp||10,items:[],log:["冒険を開始しました。"],ended:false}}
+if(!state||!scenario.nodes.some(n=>n.id===state.node))state=fresh();
+function node(){return scenario.nodes.find(n=>n.id===state.node)||scenario.nodes[0]}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.getElementById("playTab").classList.toggle("primary",v==="play");document.getElementById("editTab").classList.toggle("primary",v==="edit");if(v==="edit")renderEditor();else renderPlay()}
+function addLog(s){state.log.unshift(s);state.log=state.log.slice(0,30)}
+function renderPlay(){
+ document.getElementById("gameTitle").textContent=scenario.title;document.getElementById("gameSubtitle").textContent=scenario.subtitle||"";
+ document.getElementById("hpView").textContent=Math.max(0,state.hp)+" / "+(scenario.maxHp||10);document.getElementById("itemCount").textContent=state.items.length;document.getElementById("nodeView").textContent=state.node;
+ let n=node();document.getElementById("chapterView").textContent="SCENE · "+n.id;document.getElementById("sceneTitle").textContent=n.title;document.getElementById("sceneText").textContent=n.text;
+ document.getElementById("sceneExtra").innerHTML=n.damage?'<p class="notice">この場面でHPを '+n.damage+' 失います。</p>':"";
+ let c=document.getElementById("choices");c.innerHTML="";document.getElementById("endingActions").classList.toggle("hidden",!n.ending);
+ if(n.ending){state.ended=true}else{state.ended=false;(n.choices||[]).forEach((ch,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML="<strong>"+(i+1)+". "+esc(ch.text)+"</strong>"+(ch.check?'<small>🎲 判定：1D'+ch.check.die+' / 成功条件 '+ch.check.target+'以上</small>':"");b.onclick=()=>choose(ch);c.appendChild(b)})}
+ if(n.damage&&!state._damageApplied){state.hp=Math.max(0,state.hp-n.damage);state._damageApplied=true;addLog("HPを "+n.damage+" 失った。")}
+ if(!n.damage)state._damageApplied=false;
+ document.getElementById("inventory").textContent=state.items.length?state.items.join("、"):"まだ何も持っていません。";
+ document.getElementById("log").innerHTML=state.log.map(x=>"<div>"+esc(x)+"</div>").join("");persist();
+}
+function choose(ch){
+ if(ch.check){let r=1+Math.floor(Math.random()*ch.check.die),ok=r>=ch.check.target;let dest=ok?ch.check.success:ch.check.fail;document.getElementById("diceResult").textContent="🎲 1D"+ch.check.die+" = "+r+" → "+(ok?"成功":"失敗");addLog("判定："+r+"（"+(ok?"成功":"失敗")+"）");if(!dest){renderPlay();return}state.node=dest}
+ else state.node=ch.to||"";
+ if(ch.item&&!state.items.includes(ch.item)){state.items.push(ch.item);addLog("アイテム入手："+ch.item)}
+ addLog("行動："+ch.text);if(!state.node){state.ended=true;addLog("シナリオ終了")}state._damageApplied=false;renderPlay();
+}
+function rollManual(){let d=+document.getElementById("diceType").value,r=1+Math.floor(Math.random()*d);document.getElementById("diceResult").textContent="🎲 1D"+d+" = "+r;addLog("手動ダイス：1D"+d+" = "+r);renderLogOnly()}
+function renderLogOnly(){document.getElementById("log").innerHTML=state.log.map(x=>"<div>"+esc(x)+"</div>").join("");persist()}
+function restartGame(){state=fresh();document.getElementById("diceResult").textContent="ダイスを振ると結果が表示されます。";renderPlay()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderEditor(){
+ document.getElementById("titleInput").value=scenario.title;document.getElementById("subtitleInput").value=scenario.subtitle||"";
+ let list=document.getElementById("nodeList");list.innerHTML="";
+ scenario.nodes.forEach((n,i)=>{let d=document.createElement("div");d.className="node";d.innerHTML=`<div class="row between"><strong>${esc(n.title||"名称未設定")}</strong><span class="pill">${esc(n.id)}</span></div>
+ <div class="grid"><div><label>場面ID（英数字推奨）</label><input data-i="${i}" data-k="id" value="${esc(n.id)}"></div><div><label>場面タイトル</label><input data-i="${i}" data-k="title" value="${esc(n.title)}"></div></div>
+ <label>本文</label><textarea data-i="${i}" data-k="text">${esc(n.text)}</textarea>
+ <label>この場面で受けるダメージ（任意）</label><input type="number" min="0" data-i="${i}" data-k="damage" value="${n.damage||0}">
+ <label><input type="checkbox" data-i="${i}" data-k="ending" style="width:auto" ${n.ending?"checked":""}> エンディングにする</label>
+ <div class="row between" style="margin-top:12px"><strong>選択肢</strong><button onclick="addChoice(${i})">＋ 選択肢</button></div><div id="choices-${i}"></div>
+ <div class="row" style="margin-top:10px"><button class="danger" onclick="deleteNode(${i})">この場面を削除</button></div>`;
+ list.appendChild(d);
+ let cl=d.querySelector("#choices-"+i);(n.choices||[]).forEach((ch,j)=>{let x=document.createElement("div");x.className="node";x.innerHTML=`<label>選択肢の文章</label><input value="${esc(ch.text)}" data-ci="${i}" data-cj="${j}" data-ck="text">
+ <label>移動先ID（空欄＝終了）</label><input value="${esc(ch.to||"")}" data-ci="${i}" data-cj="${j}" data-ck="to">
+ <label>入手アイテム（任意）</label><input value="${esc(ch.item||"")}" data-ci="${i}" data-cj="${j}" data-ck="item">
+ <div class="grid"><div><label>判定ダイス（空欄＝判定なし）</label><select data-ci="${i}" data-cj="${j}" data-ck="die"><option value="">なし</option>${[4,6,8,10,12,20,100].map(v=>`<option ${ch.check?.die===v?"selected":""} value="${v}">1D${v}</option>`).join("")}</select></div><div><label>成功条件（以上）</label><input type="number" min="1" data-ci="${i}" data-cj="${j}" data-ck="target" value="${ch.check?.target||""}"></div></div>
+ <div class="grid"><div><label>成功時の移動先ID</label><input data-ci="${i}" data-cj="${j}" data-ck="success" value="${esc(ch.check?.success||"")}"></div><div><label>失敗時の移動先ID</label><input data-ci="${i}" data-cj="${j}" data-ck="fail" value="${esc(ch.check?.fail||"")}"></div></div>
+ <button class="danger" onclick="deleteChoice(${i},${j})">選択肢を削除</button>`;cl.appendChild(x)})});
+}
+function collectEditor(){
+ scenario.title=document.getElementById("titleInput").value.trim()||"無題のシナリオ";scenario.subtitle=document.getElementById("subtitleInput").value;
+ document.querySelectorAll("[data-i][data-k]").forEach(el=>{let n=scenario.nodes[+el.dataset.i],k=el.dataset.k;if(k==="ending")n.ending=el.checked;else if(k==="damage"){let v=+el.value;if(v)n.damage=v;else delete n.damage}else n[k]=el.value});
+ document.querySelectorAll("[data-ci][data-ck]").forEach(el=>{let ch=scenario.nodes[+el.dataset.ci].choices[+el.dataset.cj],k=el.dataset.ck;if(k==="die"){if(el.value){ch.check=ch.check||{};ch.check.die=+el.value}else delete ch.check}else if(k==="target"){if(el.value){ch.check=ch.check||{};ch.check.target=+el.value}else if(ch.check)delete ch.check.target}else if(["success","fail"].includes(k)){if(el.value){ch.check=ch.check||{};ch.check[k]=el.value}else if(ch.check)delete ch.check[k]}else if(el.value)ch[k]=el.value;else delete ch[k];if(ch.check&&Object.keys(ch.check).length===0)delete ch.check});
+}
+function saveEditor(){collectEditor();if(!scenario.nodes.some(n=>n.id===scenario.start))scenario.start=scenario.nodes[0]?.id||"intro";persist();renderEditor();alert("シナリオを保存しました。")}
+function addNode(){collectEditor();let id="scene"+(scenario.nodes.length+1);while(scenario.nodes.some(n=>n.id===id))id+="_";scenario.nodes.push({id,title:"新しい場面",text:"場面の文章を入力してください。",choices:[]});renderEditor()}
+function deleteNode(i){if(scenario.nodes.length===1){alert("場面は最低1つ必要です。");return}if(confirm("この場面を削除しますか？")){collectEditor();scenario.nodes.splice(i,1);if(!scenario.nodes.some(n=>n.id===scenario.start))scenario.start=scenario.nodes[0].id;saveEditor()}}
+function addChoice(i){collectEditor();scenario.nodes[i].choices.push({text:"新しい選択肢",to:""});renderEditor()}
+function deleteChoice(i,j){collectEditor();scenario.nodes[i].choices.splice(j,1);renderEditor()}
+function exportScenario(){collectEditor();let blob=new Blob([JSON.stringify(scenario,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="trpg-scenario.json";a.click();URL.revokeObjectURL(a.href)}
+function importScenario(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v.nodes||!Array.isArray(v.nodes))throw Error();scenario=v;state=fresh();persist();renderEditor();alert("シナリオを読み込みました。")}catch{alert("JSONの形式が正しくありません。")}};r.readAsText(f);e.target.value=""}
+function resetAll(){if(confirm("シナリオとプレイデータを初期状態に戻しますか？")){scenario=structuredClone(starter);state=fresh();persist();renderEditor();renderPlay()}}
+renderPlay();
+</script>
+</body></html>
