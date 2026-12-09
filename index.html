@@ -552,7 +552,16 @@ const starter={
  {id:"bad_end",title:"エンディング：鏡の向こう",text:"鏡の奥から、あなたと同じ顔をした何かが微笑んだ。次の瞬間、世界は暗転した……。",ending:true,choices:[]}
  ]};
 let scenario=load("trpg_scenario",starter),state=load("trpg_state",null);
-fetch("./trpg-scenario%20(2).json")
+fetch("./trpg-scenario%20(3).json")
+  .then(r=>r.json())
+  .then(data=>{
+    scenario=data;
+    state=fresh();
+    persist();
+    renderPlay();
+  })
+  .catch(err=>console.error("シナリオ読み込み失敗",err));
+fetch("./trpg-scenario%20(3).json")
   .then(r=>r.json())
   .then(data=>{
     scenario=data;
